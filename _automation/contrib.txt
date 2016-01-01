@@ -1,2 +1,3 @@
 1|feat: add session persistence layer
 2|feat: introduce role-based access checks
+3|feat: wire up dashboard layout grid
