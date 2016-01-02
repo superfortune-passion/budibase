@@ -2,3 +2,4 @@
 2|feat: introduce role-based access checks
 3|feat: wire up dashboard layout grid
 4|feat: support CSV export for tables
+5|feat: add pagination to list views
