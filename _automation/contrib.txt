@@ -4,3 +4,4 @@
 4|feat: support CSV export for tables
 5|feat: add pagination to list views
 6|feat: implement search filter on records
+7|feat: add dark theme toggle
