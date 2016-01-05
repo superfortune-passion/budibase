@@ -5,3 +5,4 @@
 5|feat: add pagination to list views
 6|feat: implement search filter on records
 7|feat: add dark theme toggle
+8|feat: expose health check endpoint
