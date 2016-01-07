@@ -8,3 +8,4 @@
 8|feat: expose health check endpoint
 9|feat: add retry logic for failed jobs
 10|feat: support custom field validation
+11|feat: add notification preferences panel
