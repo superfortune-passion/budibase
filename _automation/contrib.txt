@@ -10,3 +10,4 @@
 10|feat: support custom field validation
 11|feat: add notification preferences panel
 12|feat: implement audit log viewer
+13|feat: add bulk row selection
