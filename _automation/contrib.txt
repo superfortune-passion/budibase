@@ -12,3 +12,4 @@
 12|feat: implement audit log viewer
 13|feat: add bulk row selection
 14|feat: support nested form sections
+15|feat: add keyboard shortcuts overlay
