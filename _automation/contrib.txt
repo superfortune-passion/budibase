@@ -14,3 +14,4 @@
 14|feat: support nested form sections
 15|feat: add keyboard shortcuts overlay
 16|feat: implement drag-and-drop ordering
+17|feat: add date range picker widget
