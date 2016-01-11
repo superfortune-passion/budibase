@@ -16,3 +16,4 @@
 16|feat: implement drag-and-drop ordering
 17|feat: add date range picker widget
 18|feat: support multi-language labels
+19|feat: add workspace switcher
