@@ -17,3 +17,4 @@
 17|feat: add date range picker widget
 18|feat: support multi-language labels
 19|feat: add workspace switcher
+20|feat: implement soft delete for records
