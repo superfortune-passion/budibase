@@ -20,3 +20,4 @@
 20|feat: implement soft delete for records
 21|feat: add inline edit for table cells
 22|feat: support conditional visibility rules
+23|feat: add file upload progress bar
