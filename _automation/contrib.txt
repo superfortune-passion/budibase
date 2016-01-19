@@ -26,3 +26,4 @@
 26|feat: support saved filter presets
 27|feat: add chart legend toggles
 28|feat: implement copy-to-clipboard helpers
+29|feat: add loading skeleton states
