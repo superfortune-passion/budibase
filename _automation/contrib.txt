@@ -28,3 +28,4 @@
 28|feat: implement copy-to-clipboard helpers
 29|feat: add loading skeleton states
 30|feat: support relative date filters
+31|feat: add column resize handles
