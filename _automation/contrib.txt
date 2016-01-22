@@ -32,3 +32,4 @@
 32|feat: implement undo for form edits
 33|feat: add breadcrumb navigation
 34|feat: support grouped table rows
+35|feat: add export scheduling options
