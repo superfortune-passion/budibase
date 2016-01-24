@@ -34,3 +34,4 @@
 34|feat: support grouped table rows
 35|feat: add export scheduling options
 36|feat: implement rate limit headers
+37|feat: add tooltip hints on fields
