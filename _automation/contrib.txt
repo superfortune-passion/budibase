@@ -36,3 +36,4 @@
 36|feat: implement rate limit headers
 37|feat: add tooltip hints on fields
 38|feat: support custom CSS variables
+39|feat: add activity feed widget
