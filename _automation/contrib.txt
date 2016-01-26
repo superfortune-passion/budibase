@@ -39,3 +39,4 @@
 39|feat: add activity feed widget
 40|feat: implement password strength meter
 41|feat: add two-factor setup wizard
+42|feat: support API key rotation
