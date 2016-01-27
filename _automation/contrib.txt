@@ -40,3 +40,4 @@
 40|feat: implement password strength meter
 41|feat: add two-factor setup wizard
 42|feat: support API key rotation
+43|feat: add empty state illustrations
