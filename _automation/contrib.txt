@@ -44,3 +44,4 @@
 44|feat: implement lazy-loaded routes
 45|feat: add sortable column headers
 46|feat: support duplicate record action
+47|feat: add print-friendly layouts
