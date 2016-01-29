@@ -45,3 +45,4 @@
 45|feat: add sortable column headers
 46|feat: support duplicate record action
 47|feat: add print-friendly layouts
+48|feat: implement form autosave drafts
