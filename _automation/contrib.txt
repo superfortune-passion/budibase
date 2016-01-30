@@ -46,3 +46,4 @@
 46|feat: support duplicate record action
 47|feat: add print-friendly layouts
 48|feat: implement form autosave drafts
+49|feat: add status badge components
