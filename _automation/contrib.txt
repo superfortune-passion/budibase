@@ -49,3 +49,4 @@
 49|feat: add status badge components
 50|feat: support timezone-aware timestamps
 51|feat: add quick actions menu
+52|feat: implement batch approve workflow
