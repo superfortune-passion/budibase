@@ -52,3 +52,4 @@
 52|feat: implement batch approve workflow
 53|feat: add collapsible sidebar sections
 54|feat: support linked record picker
+55|feat: add onboarding checklist
