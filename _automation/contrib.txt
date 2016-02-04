@@ -55,3 +55,4 @@
 55|feat: add onboarding checklist
 56|feat: implement error boundary fallback
 57|feat: add responsive table scroll
+58|feat: support formula field preview
