@@ -57,3 +57,4 @@
 57|feat: add responsive table scroll
 58|feat: support formula field preview
 59|feat: add recent items panel
+60|feat: implement tag autocomplete
