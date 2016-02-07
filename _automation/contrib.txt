@@ -59,3 +59,4 @@
 59|feat: add recent items panel
 60|feat: implement tag autocomplete
 61|feat: add confirmation dialog variants
+62|feat: support read-only preview mode
