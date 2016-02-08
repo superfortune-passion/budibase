@@ -62,3 +62,4 @@
 62|feat: support read-only preview mode
 63|feat: add metrics summary cards
 64|feat: implement cache invalidation hooks
+65|feat: add favicon and app metadata
