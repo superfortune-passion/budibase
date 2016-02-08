@@ -61,3 +61,4 @@
 61|feat: add confirmation dialog variants
 62|feat: support read-only preview mode
 63|feat: add metrics summary cards
+64|feat: implement cache invalidation hooks
