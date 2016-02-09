@@ -63,3 +63,4 @@
 63|feat: add metrics summary cards
 64|feat: implement cache invalidation hooks
 65|feat: add favicon and app metadata
+66|feat: support CSV import mapping
