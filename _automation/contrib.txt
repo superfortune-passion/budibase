@@ -65,3 +65,4 @@
 65|feat: add favicon and app metadata
 66|feat: support CSV import mapping
 67|feat: add row expand detail view
+68|feat: implement sticky table headers
