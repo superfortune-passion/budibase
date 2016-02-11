@@ -68,3 +68,4 @@
 68|feat: implement sticky table headers
 69|feat: add color picker for themes
 70|feat: support scheduled report emails
+71|feat: add version history sidebar
