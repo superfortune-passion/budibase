@@ -67,3 +67,4 @@
 67|feat: add row expand detail view
 68|feat: implement sticky table headers
 69|feat: add color picker for themes
+70|feat: support scheduled report emails
