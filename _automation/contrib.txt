@@ -69,3 +69,4 @@
 69|feat: add color picker for themes
 70|feat: support scheduled report emails
 71|feat: add version history sidebar
+72|feat: implement optimistic UI updates
