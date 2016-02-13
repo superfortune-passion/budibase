@@ -71,3 +71,4 @@
 71|feat: add version history sidebar
 72|feat: implement optimistic UI updates
 73|feat: add focus trap for modals
+74|feat: support multi-select filters
