@@ -75,3 +75,4 @@
 75|feat: add compact density toggle
 76|feat: implement server-side sorting
 77|feat: add connection status indicator
+78|feat: support custom error messages
