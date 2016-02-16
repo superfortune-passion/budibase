@@ -76,3 +76,4 @@
 76|feat: implement server-side sorting
 77|feat: add connection status indicator
 78|feat: support custom error messages
+79|feat: add profile avatar upload
