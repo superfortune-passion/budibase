@@ -78,3 +78,4 @@
 78|feat: support custom error messages
 79|feat: add profile avatar upload
 80|feat: implement debounced search input
+81|feat: add table column visibility menu
