@@ -80,3 +80,4 @@
 80|feat: implement debounced search input
 81|feat: add table column visibility menu
 82|feat: support export column selection
+83|feat: add welcome tour steps
