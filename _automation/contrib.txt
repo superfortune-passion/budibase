@@ -81,3 +81,4 @@
 81|feat: add table column visibility menu
 82|feat: support export column selection
 83|feat: add welcome tour steps
+84|feat: implement graceful offline banner
