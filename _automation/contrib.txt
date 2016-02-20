@@ -83,3 +83,4 @@
 83|feat: add welcome tour steps
 84|feat: implement graceful offline banner
 85|feat: add copy link to record action
+86|feat: support nested automation steps
