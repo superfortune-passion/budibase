@@ -85,3 +85,4 @@
 85|feat: add copy link to record action
 86|feat: support nested automation steps
 87|feat: add progress stepper component
+88|feat: implement safe HTML sanitization
