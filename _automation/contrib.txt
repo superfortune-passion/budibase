@@ -88,3 +88,4 @@
 88|feat: implement safe HTML sanitization
 89|feat: add refresh data button
 90|feat: support default sort preferences
+91|feat: add inline validation messages
