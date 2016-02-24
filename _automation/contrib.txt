@@ -91,3 +91,4 @@
 91|feat: add inline validation messages
 92|feat: implement virtualized long lists
 93|feat: add session timeout warning
+94|feat: support custom logo upload
