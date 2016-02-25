@@ -94,3 +94,4 @@
 94|feat: support custom logo upload
 95|feat: add filter chip removal
 96|feat: implement deep link routing
+97|feat: add summary footer totals
