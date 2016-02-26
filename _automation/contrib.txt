@@ -95,3 +95,4 @@
 95|feat: add filter chip removal
 96|feat: implement deep link routing
 97|feat: add summary footer totals
+98|feat: support row-level permissions
