@@ -96,3 +96,4 @@
 96|feat: implement deep link routing
 97|feat: add summary footer totals
 98|feat: support row-level permissions
+99|feat: add animated transition presets
