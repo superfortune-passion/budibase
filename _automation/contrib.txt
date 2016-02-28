@@ -99,3 +99,4 @@
 99|feat: add animated transition presets
 100|feat: implement idempotent save handler
 101|feat: add context menu on right click
+102|feat: support bulk tag assignment
