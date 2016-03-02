@@ -102,3 +102,4 @@
 102|feat: support bulk tag assignment
 103|feat: add compact mobile navigation
 104|feat: implement feature flag checks
+105|feat: add spellcheck on text areas
