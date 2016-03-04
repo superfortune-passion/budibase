@@ -106,3 +106,4 @@
 106|feat: support pinned dashboard widgets
 107|feat: add export filename templates
 108|feat: implement graceful degradation paths
+109|feat: add session persistence layer
