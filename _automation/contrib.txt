@@ -111,3 +111,4 @@
 111|feat: wire up dashboard layout grid
 112|feat: support CSV export for tables
 113|feat: add pagination to list views
+114|feat: implement search filter on records
