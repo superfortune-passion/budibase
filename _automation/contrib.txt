@@ -116,3 +116,4 @@
 116|feat: expose health check endpoint
 117|feat: add retry logic for failed jobs
 118|feat: support custom field validation
+119|feat: add notification preferences panel
