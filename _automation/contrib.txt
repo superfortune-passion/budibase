@@ -117,3 +117,4 @@
 117|feat: add retry logic for failed jobs
 118|feat: support custom field validation
 119|feat: add notification preferences panel
+120|feat: implement audit log viewer
