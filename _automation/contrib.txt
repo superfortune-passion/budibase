@@ -119,3 +119,4 @@
 119|feat: add notification preferences panel
 120|feat: implement audit log viewer
 121|feat: add bulk row selection
+122|feat: support nested form sections
