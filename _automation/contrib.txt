@@ -120,3 +120,4 @@
 120|feat: implement audit log viewer
 121|feat: add bulk row selection
 122|feat: support nested form sections
+123|feat: add keyboard shortcuts overlay
