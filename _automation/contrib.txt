@@ -121,3 +121,4 @@
 121|feat: add bulk row selection
 122|feat: support nested form sections
 123|feat: add keyboard shortcuts overlay
+124|feat: implement drag-and-drop ordering
