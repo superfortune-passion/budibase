@@ -124,3 +124,4 @@
 124|feat: implement drag-and-drop ordering
 125|feat: add date range picker widget
 126|feat: support multi-language labels
+127|feat: add workspace switcher
