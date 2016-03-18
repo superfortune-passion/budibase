@@ -127,3 +127,4 @@
 127|feat: add workspace switcher
 128|feat: implement soft delete for records
 129|feat: add inline edit for table cells
+130|feat: support conditional visibility rules
