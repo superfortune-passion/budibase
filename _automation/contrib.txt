@@ -129,3 +129,4 @@
 129|feat: add inline edit for table cells
 130|feat: support conditional visibility rules
 131|feat: add file upload progress bar
+132|feat: implement webhook retry queue
