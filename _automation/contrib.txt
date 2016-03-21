@@ -132,3 +132,4 @@
 132|feat: implement webhook retry queue
 133|feat: add user invite flow
 134|feat: support saved filter presets
+135|feat: add chart legend toggles
