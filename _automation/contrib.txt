@@ -136,3 +136,4 @@
 136|feat: implement copy-to-clipboard helpers
 137|feat: add loading skeleton states
 138|feat: support relative date filters
+139|feat: add column resize handles
