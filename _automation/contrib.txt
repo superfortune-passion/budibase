@@ -139,3 +139,4 @@
 139|feat: add column resize handles
 140|feat: implement undo for form edits
 141|feat: add breadcrumb navigation
+142|feat: support grouped table rows
