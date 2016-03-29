@@ -144,3 +144,4 @@
 144|feat: implement rate limit headers
 145|feat: add tooltip hints on fields
 146|feat: support custom CSS variables
+147|feat: add activity feed widget
