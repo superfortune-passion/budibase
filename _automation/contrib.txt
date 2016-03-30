@@ -147,3 +147,4 @@
 147|feat: add activity feed widget
 148|feat: implement password strength meter
 149|feat: add two-factor setup wizard
+150|feat: support API key rotation
