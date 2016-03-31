@@ -148,3 +148,4 @@
 148|feat: implement password strength meter
 149|feat: add two-factor setup wizard
 150|feat: support API key rotation
+151|feat: add empty state illustrations
