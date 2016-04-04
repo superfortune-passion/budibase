@@ -152,3 +152,4 @@
 152|feat: implement lazy-loaded routes
 153|feat: add sortable column headers
 154|feat: support duplicate record action
+155|feat: add print-friendly layouts
