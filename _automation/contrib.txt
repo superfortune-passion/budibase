@@ -154,3 +154,4 @@
 154|feat: support duplicate record action
 155|feat: add print-friendly layouts
 156|feat: implement form autosave drafts
+157|feat: add status badge components
