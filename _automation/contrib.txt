@@ -157,3 +157,4 @@
 157|feat: add status badge components
 158|feat: support timezone-aware timestamps
 159|feat: add quick actions menu
+160|feat: implement batch approve workflow
