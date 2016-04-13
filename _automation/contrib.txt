@@ -165,3 +165,4 @@
 165|feat: add responsive table scroll
 166|feat: support formula field preview
 167|feat: add recent items panel
+168|feat: implement tag autocomplete
