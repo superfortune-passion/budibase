@@ -166,3 +166,4 @@
 166|feat: support formula field preview
 167|feat: add recent items panel
 168|feat: implement tag autocomplete
+169|feat: add confirmation dialog variants
