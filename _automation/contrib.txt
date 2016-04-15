@@ -168,3 +168,4 @@
 168|feat: implement tag autocomplete
 169|feat: add confirmation dialog variants
 170|feat: support read-only preview mode
+171|feat: add metrics summary cards
