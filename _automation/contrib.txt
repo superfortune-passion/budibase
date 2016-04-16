@@ -169,3 +169,4 @@
 169|feat: add confirmation dialog variants
 170|feat: support read-only preview mode
 171|feat: add metrics summary cards
+172|feat: implement cache invalidation hooks
