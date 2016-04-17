@@ -172,3 +172,4 @@
 172|feat: implement cache invalidation hooks
 173|feat: add favicon and app metadata
 174|feat: support CSV import mapping
+175|feat: add row expand detail view
