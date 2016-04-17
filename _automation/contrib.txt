@@ -171,3 +171,4 @@
 171|feat: add metrics summary cards
 172|feat: implement cache invalidation hooks
 173|feat: add favicon and app metadata
+174|feat: support CSV import mapping
