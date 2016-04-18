@@ -174,3 +174,4 @@
 174|feat: support CSV import mapping
 175|feat: add row expand detail view
 176|feat: implement sticky table headers
+177|feat: add color picker for themes
