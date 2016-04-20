@@ -177,3 +177,4 @@
 177|feat: add color picker for themes
 178|feat: support scheduled report emails
 179|feat: add version history sidebar
+180|feat: implement optimistic UI updates
