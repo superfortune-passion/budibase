@@ -181,3 +181,4 @@
 181|feat: add focus trap for modals
 182|feat: support multi-select filters
 183|feat: add compact density toggle
+184|feat: implement server-side sorting
