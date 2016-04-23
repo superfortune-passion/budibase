@@ -182,3 +182,4 @@
 182|feat: support multi-select filters
 183|feat: add compact density toggle
 184|feat: implement server-side sorting
+185|feat: add connection status indicator
