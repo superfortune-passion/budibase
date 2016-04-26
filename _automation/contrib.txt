@@ -185,3 +185,4 @@
 185|feat: add connection status indicator
 186|feat: support custom error messages
 187|feat: add profile avatar upload
+188|feat: implement debounced search input
