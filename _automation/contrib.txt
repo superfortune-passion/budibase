@@ -184,3 +184,4 @@
 184|feat: implement server-side sorting
 185|feat: add connection status indicator
 186|feat: support custom error messages
+187|feat: add profile avatar upload
