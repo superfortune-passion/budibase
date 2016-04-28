@@ -187,3 +187,4 @@
 187|feat: add profile avatar upload
 188|feat: implement debounced search input
 189|feat: add table column visibility menu
+190|feat: support export column selection
