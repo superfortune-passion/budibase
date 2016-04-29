@@ -189,3 +189,4 @@
 189|feat: add table column visibility menu
 190|feat: support export column selection
 191|feat: add welcome tour steps
+192|feat: implement graceful offline banner
