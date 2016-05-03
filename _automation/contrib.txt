@@ -194,3 +194,4 @@
 194|feat: support nested automation steps
 195|feat: add progress stepper component
 196|feat: implement safe HTML sanitization
+197|feat: add refresh data button
