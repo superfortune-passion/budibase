@@ -195,3 +195,4 @@
 195|feat: add progress stepper component
 196|feat: implement safe HTML sanitization
 197|feat: add refresh data button
+198|feat: support default sort preferences
