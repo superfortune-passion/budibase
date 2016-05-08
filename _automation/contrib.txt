@@ -202,3 +202,4 @@
 202|feat: support custom logo upload
 203|feat: add filter chip removal
 204|feat: implement deep link routing
+205|feat: add summary footer totals
