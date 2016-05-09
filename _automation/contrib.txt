@@ -203,3 +203,4 @@
 203|feat: add filter chip removal
 204|feat: implement deep link routing
 205|feat: add summary footer totals
+206|feat: support row-level permissions
