@@ -205,3 +205,4 @@
 205|feat: add summary footer totals
 206|feat: support row-level permissions
 207|feat: add animated transition presets
+208|feat: implement idempotent save handler
