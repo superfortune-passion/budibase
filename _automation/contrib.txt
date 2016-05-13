@@ -209,3 +209,4 @@
 209|feat: add context menu on right click
 210|feat: support bulk tag assignment
 211|feat: add compact mobile navigation
+212|feat: implement feature flag checks
