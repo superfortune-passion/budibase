@@ -211,3 +211,4 @@
 211|feat: add compact mobile navigation
 212|feat: implement feature flag checks
 213|feat: add spellcheck on text areas
+214|feat: support pinned dashboard widgets
