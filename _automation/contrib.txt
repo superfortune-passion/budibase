@@ -213,3 +213,4 @@
 213|feat: add spellcheck on text areas
 214|feat: support pinned dashboard widgets
 215|feat: add export filename templates
+216|feat: implement graceful degradation paths
