@@ -215,3 +215,4 @@
 215|feat: add export filename templates
 216|feat: implement graceful degradation paths
 217|feat: add session persistence layer
+218|feat: introduce role-based access checks
