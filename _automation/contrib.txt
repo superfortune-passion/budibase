@@ -220,3 +220,4 @@
 220|feat: support CSV export for tables
 221|feat: add pagination to list views
 222|feat: implement search filter on records
+223|feat: add dark theme toggle
