@@ -223,3 +223,4 @@
 223|feat: add dark theme toggle
 224|feat: expose health check endpoint
 225|feat: add retry logic for failed jobs
+226|feat: support custom field validation
