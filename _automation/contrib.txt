@@ -228,3 +228,4 @@
 228|feat: implement audit log viewer
 229|feat: add bulk row selection
 230|feat: support nested form sections
+231|feat: add keyboard shortcuts overlay
