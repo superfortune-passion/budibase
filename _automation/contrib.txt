@@ -231,3 +231,4 @@
 231|feat: add keyboard shortcuts overlay
 232|feat: implement drag-and-drop ordering
 233|feat: add date range picker widget
+234|feat: support multi-language labels
