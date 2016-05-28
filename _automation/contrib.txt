@@ -232,3 +232,4 @@
 232|feat: implement drag-and-drop ordering
 233|feat: add date range picker widget
 234|feat: support multi-language labels
+235|feat: add workspace switcher
