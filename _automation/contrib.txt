@@ -237,3 +237,4 @@
 237|feat: add inline edit for table cells
 238|feat: support conditional visibility rules
 239|feat: add file upload progress bar
+240|feat: implement webhook retry queue
