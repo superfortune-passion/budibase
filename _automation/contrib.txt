@@ -238,3 +238,4 @@
 238|feat: support conditional visibility rules
 239|feat: add file upload progress bar
 240|feat: implement webhook retry queue
+241|feat: add user invite flow
