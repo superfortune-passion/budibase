@@ -251,3 +251,4 @@
 251|feat: add export scheduling options
 252|feat: implement rate limit headers
 253|feat: add tooltip hints on fields
+254|feat: support custom CSS variables
