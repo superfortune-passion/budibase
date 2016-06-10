@@ -253,3 +253,4 @@
 253|feat: add tooltip hints on fields
 254|feat: support custom CSS variables
 255|feat: add activity feed widget
+256|feat: implement password strength meter
