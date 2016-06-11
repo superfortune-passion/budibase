@@ -255,3 +255,4 @@
 255|feat: add activity feed widget
 256|feat: implement password strength meter
 257|feat: add two-factor setup wizard
+258|feat: support API key rotation
