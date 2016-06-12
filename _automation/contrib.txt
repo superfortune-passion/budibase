@@ -256,3 +256,4 @@
 256|feat: implement password strength meter
 257|feat: add two-factor setup wizard
 258|feat: support API key rotation
+259|feat: add empty state illustrations
