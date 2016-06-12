@@ -257,3 +257,4 @@
 257|feat: add two-factor setup wizard
 258|feat: support API key rotation
 259|feat: add empty state illustrations
+260|feat: implement lazy-loaded routes
