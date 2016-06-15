@@ -259,3 +259,4 @@
 259|feat: add empty state illustrations
 260|feat: implement lazy-loaded routes
 261|feat: add sortable column headers
+262|feat: support duplicate record action
