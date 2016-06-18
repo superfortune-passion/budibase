@@ -264,3 +264,4 @@
 264|feat: implement form autosave drafts
 265|feat: add status badge components
 266|feat: support timezone-aware timestamps
+267|feat: add quick actions menu
