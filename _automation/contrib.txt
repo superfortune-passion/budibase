@@ -267,3 +267,4 @@
 267|feat: add quick actions menu
 268|feat: implement batch approve workflow
 269|feat: add collapsible sidebar sections
+270|feat: support linked record picker
