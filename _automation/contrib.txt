@@ -266,3 +266,4 @@
 266|feat: support timezone-aware timestamps
 267|feat: add quick actions menu
 268|feat: implement batch approve workflow
+269|feat: add collapsible sidebar sections
