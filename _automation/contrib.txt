@@ -272,3 +272,4 @@
 272|feat: implement error boundary fallback
 273|feat: add responsive table scroll
 274|feat: support formula field preview
+275|feat: add recent items panel
