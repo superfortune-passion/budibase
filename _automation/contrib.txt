@@ -275,3 +275,4 @@
 275|feat: add recent items panel
 276|feat: implement tag autocomplete
 277|feat: add confirmation dialog variants
+278|feat: support read-only preview mode
