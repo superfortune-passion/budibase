@@ -278,3 +278,4 @@
 278|feat: support read-only preview mode
 279|feat: add metrics summary cards
 280|feat: implement cache invalidation hooks
+281|feat: add favicon and app metadata
