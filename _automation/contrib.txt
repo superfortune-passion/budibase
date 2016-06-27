@@ -277,3 +277,4 @@
 277|feat: add confirmation dialog variants
 278|feat: support read-only preview mode
 279|feat: add metrics summary cards
+280|feat: implement cache invalidation hooks
