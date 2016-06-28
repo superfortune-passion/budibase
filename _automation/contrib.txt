@@ -279,3 +279,4 @@
 279|feat: add metrics summary cards
 280|feat: implement cache invalidation hooks
 281|feat: add favicon and app metadata
+282|feat: support CSV import mapping
