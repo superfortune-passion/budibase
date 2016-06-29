@@ -281,3 +281,4 @@
 281|feat: add favicon and app metadata
 282|feat: support CSV import mapping
 283|feat: add row expand detail view
+284|feat: implement sticky table headers
