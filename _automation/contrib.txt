@@ -283,3 +283,4 @@
 283|feat: add row expand detail view
 284|feat: implement sticky table headers
 285|feat: add color picker for themes
+286|feat: support scheduled report emails
