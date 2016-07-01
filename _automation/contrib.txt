@@ -286,3 +286,4 @@
 286|feat: support scheduled report emails
 287|feat: add version history sidebar
 288|feat: implement optimistic UI updates
+289|feat: add focus trap for modals
