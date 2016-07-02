@@ -288,3 +288,4 @@
 288|feat: implement optimistic UI updates
 289|feat: add focus trap for modals
 290|feat: support multi-select filters
+291|feat: add compact density toggle
