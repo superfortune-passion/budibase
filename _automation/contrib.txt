@@ -287,3 +287,4 @@
 287|feat: add version history sidebar
 288|feat: implement optimistic UI updates
 289|feat: add focus trap for modals
+290|feat: support multi-select filters
