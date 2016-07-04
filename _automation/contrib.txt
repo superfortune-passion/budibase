@@ -291,3 +291,4 @@
 291|feat: add compact density toggle
 292|feat: implement server-side sorting
 293|feat: add connection status indicator
+294|feat: support custom error messages
