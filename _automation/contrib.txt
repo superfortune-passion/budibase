@@ -293,3 +293,4 @@
 293|feat: add connection status indicator
 294|feat: support custom error messages
 295|feat: add profile avatar upload
+296|feat: implement debounced search input
