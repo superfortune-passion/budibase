@@ -297,3 +297,4 @@
 297|feat: add table column visibility menu
 298|feat: support export column selection
 299|feat: add welcome tour steps
+300|feat: implement graceful offline banner
