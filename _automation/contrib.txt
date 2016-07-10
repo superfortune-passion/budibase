@@ -301,3 +301,4 @@
 301|feat: add copy link to record action
 302|feat: support nested automation steps
 303|feat: add progress stepper component
+304|feat: implement safe HTML sanitization
