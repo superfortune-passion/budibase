@@ -302,3 +302,4 @@
 302|feat: support nested automation steps
 303|feat: add progress stepper component
 304|feat: implement safe HTML sanitization
+305|feat: add refresh data button
