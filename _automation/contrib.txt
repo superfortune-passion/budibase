@@ -304,3 +304,4 @@
 304|feat: implement safe HTML sanitization
 305|feat: add refresh data button
 306|feat: support default sort preferences
+307|feat: add inline validation messages
