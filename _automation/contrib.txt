@@ -306,3 +306,4 @@
 306|feat: support default sort preferences
 307|feat: add inline validation messages
 308|feat: implement virtualized long lists
+309|feat: add session timeout warning
