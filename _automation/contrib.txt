@@ -307,3 +307,4 @@
 307|feat: add inline validation messages
 308|feat: implement virtualized long lists
 309|feat: add session timeout warning
+310|feat: support custom logo upload
