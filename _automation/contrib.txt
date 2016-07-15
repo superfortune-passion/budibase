@@ -309,3 +309,4 @@
 309|feat: add session timeout warning
 310|feat: support custom logo upload
 311|feat: add filter chip removal
+312|feat: implement deep link routing
