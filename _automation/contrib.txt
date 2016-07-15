@@ -310,3 +310,4 @@
 310|feat: support custom logo upload
 311|feat: add filter chip removal
 312|feat: implement deep link routing
+313|feat: add summary footer totals
