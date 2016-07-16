@@ -311,3 +311,4 @@
 311|feat: add filter chip removal
 312|feat: implement deep link routing
 313|feat: add summary footer totals
+314|feat: support row-level permissions
