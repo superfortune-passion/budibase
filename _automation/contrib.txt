@@ -316,3 +316,4 @@
 316|feat: implement idempotent save handler
 317|feat: add context menu on right click
 318|feat: support bulk tag assignment
+319|feat: add compact mobile navigation
