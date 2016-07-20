@@ -318,3 +318,4 @@
 318|feat: support bulk tag assignment
 319|feat: add compact mobile navigation
 320|feat: implement feature flag checks
+321|feat: add spellcheck on text areas
