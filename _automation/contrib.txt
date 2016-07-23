@@ -321,3 +321,4 @@
 321|feat: add spellcheck on text areas
 322|feat: support pinned dashboard widgets
 323|feat: add export filename templates
+324|feat: implement graceful degradation paths
