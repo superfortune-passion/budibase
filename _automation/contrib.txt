@@ -323,3 +323,4 @@
 323|feat: add export filename templates
 324|feat: implement graceful degradation paths
 325|feat: add session persistence layer
+326|feat: introduce role-based access checks
