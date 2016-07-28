@@ -326,3 +326,4 @@
 326|feat: introduce role-based access checks
 327|feat: wire up dashboard layout grid
 328|feat: support CSV export for tables
+329|feat: add pagination to list views
