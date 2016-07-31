@@ -331,3 +331,4 @@
 331|feat: add dark theme toggle
 332|feat: expose health check endpoint
 333|feat: add retry logic for failed jobs
+334|feat: support custom field validation
