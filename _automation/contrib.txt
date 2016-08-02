@@ -334,3 +334,4 @@
 334|feat: support custom field validation
 335|feat: add notification preferences panel
 336|feat: implement audit log viewer
+337|feat: add bulk row selection
