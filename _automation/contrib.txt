@@ -336,3 +336,4 @@
 336|feat: implement audit log viewer
 337|feat: add bulk row selection
 338|feat: support nested form sections
+339|feat: add keyboard shortcuts overlay
