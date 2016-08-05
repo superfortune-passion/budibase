@@ -340,3 +340,4 @@
 340|feat: implement drag-and-drop ordering
 341|feat: add date range picker widget
 342|feat: support multi-language labels
+343|feat: add workspace switcher
