@@ -341,3 +341,4 @@
 341|feat: add date range picker widget
 342|feat: support multi-language labels
 343|feat: add workspace switcher
+344|feat: implement soft delete for records
