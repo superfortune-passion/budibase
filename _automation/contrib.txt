@@ -342,3 +342,4 @@
 342|feat: support multi-language labels
 343|feat: add workspace switcher
 344|feat: implement soft delete for records
+345|feat: add inline edit for table cells
