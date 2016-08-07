@@ -344,3 +344,4 @@
 344|feat: implement soft delete for records
 345|feat: add inline edit for table cells
 346|feat: support conditional visibility rules
+347|feat: add file upload progress bar
