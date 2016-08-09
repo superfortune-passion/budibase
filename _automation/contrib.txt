@@ -347,3 +347,4 @@
 347|feat: add file upload progress bar
 348|feat: implement webhook retry queue
 349|feat: add user invite flow
+350|feat: support saved filter presets
