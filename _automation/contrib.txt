@@ -349,3 +349,4 @@
 349|feat: add user invite flow
 350|feat: support saved filter presets
 351|feat: add chart legend toggles
+352|feat: implement copy-to-clipboard helpers
