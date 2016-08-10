@@ -350,3 +350,4 @@
 350|feat: support saved filter presets
 351|feat: add chart legend toggles
 352|feat: implement copy-to-clipboard helpers
+353|feat: add loading skeleton states
