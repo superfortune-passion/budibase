@@ -351,3 +351,4 @@
 351|feat: add chart legend toggles
 352|feat: implement copy-to-clipboard helpers
 353|feat: add loading skeleton states
+354|feat: support relative date filters
