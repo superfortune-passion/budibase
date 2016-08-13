@@ -355,3 +355,4 @@
 355|feat: add column resize handles
 356|feat: implement undo for form edits
 357|feat: add breadcrumb navigation
+358|feat: support grouped table rows
