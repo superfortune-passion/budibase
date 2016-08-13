@@ -356,3 +356,4 @@
 356|feat: implement undo for form edits
 357|feat: add breadcrumb navigation
 358|feat: support grouped table rows
+359|feat: add export scheduling options
