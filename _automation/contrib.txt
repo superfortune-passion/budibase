@@ -359,3 +359,4 @@
 359|feat: add export scheduling options
 360|feat: implement rate limit headers
 361|feat: add tooltip hints on fields
+362|feat: support custom CSS variables
