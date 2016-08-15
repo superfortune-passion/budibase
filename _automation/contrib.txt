@@ -360,3 +360,4 @@
 360|feat: implement rate limit headers
 361|feat: add tooltip hints on fields
 362|feat: support custom CSS variables
+363|feat: add activity feed widget
