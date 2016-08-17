@@ -364,3 +364,4 @@
 364|feat: implement password strength meter
 365|feat: add two-factor setup wizard
 366|feat: support API key rotation
+367|feat: add empty state illustrations
