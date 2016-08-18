@@ -365,3 +365,4 @@
 365|feat: add two-factor setup wizard
 366|feat: support API key rotation
 367|feat: add empty state illustrations
+368|feat: implement lazy-loaded routes
