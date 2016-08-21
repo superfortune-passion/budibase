@@ -370,3 +370,4 @@
 370|feat: support duplicate record action
 371|feat: add print-friendly layouts
 372|feat: implement form autosave drafts
+373|feat: add status badge components
