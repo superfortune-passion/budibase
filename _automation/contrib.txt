@@ -373,3 +373,4 @@
 373|feat: add status badge components
 374|feat: support timezone-aware timestamps
 375|feat: add quick actions menu
+376|feat: implement batch approve workflow
