@@ -374,3 +374,4 @@
 374|feat: support timezone-aware timestamps
 375|feat: add quick actions menu
 376|feat: implement batch approve workflow
+377|feat: add collapsible sidebar sections
