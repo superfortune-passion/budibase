@@ -376,3 +376,4 @@
 376|feat: implement batch approve workflow
 377|feat: add collapsible sidebar sections
 378|feat: support linked record picker
+379|feat: add onboarding checklist
