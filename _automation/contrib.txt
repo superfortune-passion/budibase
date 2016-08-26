@@ -378,3 +378,4 @@
 378|feat: support linked record picker
 379|feat: add onboarding checklist
 380|feat: implement error boundary fallback
+381|feat: add responsive table scroll
