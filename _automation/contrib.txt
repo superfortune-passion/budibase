@@ -377,3 +377,4 @@
 377|feat: add collapsible sidebar sections
 378|feat: support linked record picker
 379|feat: add onboarding checklist
+380|feat: implement error boundary fallback
