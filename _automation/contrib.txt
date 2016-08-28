@@ -382,3 +382,4 @@
 382|feat: support formula field preview
 383|feat: add recent items panel
 384|feat: implement tag autocomplete
+385|feat: add confirmation dialog variants
