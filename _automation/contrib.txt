@@ -383,3 +383,4 @@
 383|feat: add recent items panel
 384|feat: implement tag autocomplete
 385|feat: add confirmation dialog variants
+386|feat: support read-only preview mode
