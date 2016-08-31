@@ -387,3 +387,4 @@
 387|feat: add metrics summary cards
 388|feat: implement cache invalidation hooks
 389|feat: add favicon and app metadata
+390|feat: support CSV import mapping
