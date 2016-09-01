@@ -389,3 +389,4 @@
 389|feat: add favicon and app metadata
 390|feat: support CSV import mapping
 391|feat: add row expand detail view
+392|feat: implement sticky table headers
