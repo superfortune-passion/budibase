@@ -393,3 +393,4 @@
 393|feat: add color picker for themes
 394|feat: support scheduled report emails
 395|feat: add version history sidebar
+396|feat: implement optimistic UI updates
