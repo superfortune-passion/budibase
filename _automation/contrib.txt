@@ -394,3 +394,4 @@
 394|feat: support scheduled report emails
 395|feat: add version history sidebar
 396|feat: implement optimistic UI updates
+397|feat: add focus trap for modals
