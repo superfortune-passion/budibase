@@ -398,3 +398,4 @@
 398|feat: support multi-select filters
 399|feat: add compact density toggle
 400|feat: implement server-side sorting
+401|feat: add connection status indicator
