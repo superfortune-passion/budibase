@@ -399,3 +399,4 @@
 399|feat: add compact density toggle
 400|feat: implement server-side sorting
 401|feat: add connection status indicator
+402|feat: support custom error messages
