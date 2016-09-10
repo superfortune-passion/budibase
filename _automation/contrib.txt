@@ -404,3 +404,4 @@
 404|feat: implement debounced search input
 405|feat: add table column visibility menu
 406|feat: support export column selection
+407|feat: add welcome tour steps
