@@ -406,3 +406,4 @@
 406|feat: support export column selection
 407|feat: add welcome tour steps
 408|feat: implement graceful offline banner
+409|feat: add copy link to record action
