@@ -407,3 +407,4 @@
 407|feat: add welcome tour steps
 408|feat: implement graceful offline banner
 409|feat: add copy link to record action
+410|feat: support nested automation steps
