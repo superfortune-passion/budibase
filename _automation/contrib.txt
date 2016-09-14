@@ -411,3 +411,4 @@
 411|feat: add progress stepper component
 412|feat: implement safe HTML sanitization
 413|feat: add refresh data button
+414|feat: support default sort preferences
