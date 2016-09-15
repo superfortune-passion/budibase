@@ -413,3 +413,4 @@
 413|feat: add refresh data button
 414|feat: support default sort preferences
 415|feat: add inline validation messages
+416|feat: implement virtualized long lists
