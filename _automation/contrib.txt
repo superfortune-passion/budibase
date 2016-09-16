@@ -414,3 +414,4 @@
 414|feat: support default sort preferences
 415|feat: add inline validation messages
 416|feat: implement virtualized long lists
+417|feat: add session timeout warning
