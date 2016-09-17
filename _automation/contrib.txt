@@ -417,3 +417,4 @@
 417|feat: add session timeout warning
 418|feat: support custom logo upload
 419|feat: add filter chip removal
+420|feat: implement deep link routing
