@@ -419,3 +419,4 @@
 419|feat: add filter chip removal
 420|feat: implement deep link routing
 421|feat: add summary footer totals
+422|feat: support row-level permissions
