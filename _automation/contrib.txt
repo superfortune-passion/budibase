@@ -420,3 +420,4 @@
 420|feat: implement deep link routing
 421|feat: add summary footer totals
 422|feat: support row-level permissions
+423|feat: add animated transition presets
