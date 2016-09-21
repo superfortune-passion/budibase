@@ -425,3 +425,4 @@
 425|feat: add context menu on right click
 426|feat: support bulk tag assignment
 427|feat: add compact mobile navigation
+428|feat: implement feature flag checks
