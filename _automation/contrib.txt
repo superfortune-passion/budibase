@@ -427,3 +427,4 @@
 427|feat: add compact mobile navigation
 428|feat: implement feature flag checks
 429|feat: add spellcheck on text areas
+430|feat: support pinned dashboard widgets
