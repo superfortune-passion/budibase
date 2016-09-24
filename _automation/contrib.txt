@@ -430,3 +430,4 @@
 430|feat: support pinned dashboard widgets
 431|feat: add export filename templates
 432|feat: implement graceful degradation paths
+433|feat: add session persistence layer
