@@ -429,3 +429,4 @@
 429|feat: add spellcheck on text areas
 430|feat: support pinned dashboard widgets
 431|feat: add export filename templates
+432|feat: implement graceful degradation paths
