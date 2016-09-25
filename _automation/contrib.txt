@@ -431,3 +431,4 @@
 431|feat: add export filename templates
 432|feat: implement graceful degradation paths
 433|feat: add session persistence layer
+434|feat: introduce role-based access checks
