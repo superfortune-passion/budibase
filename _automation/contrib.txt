@@ -432,3 +432,4 @@
 432|feat: implement graceful degradation paths
 433|feat: add session persistence layer
 434|feat: introduce role-based access checks
+435|feat: wire up dashboard layout grid
