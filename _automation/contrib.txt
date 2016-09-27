@@ -434,3 +434,4 @@
 434|feat: introduce role-based access checks
 435|feat: wire up dashboard layout grid
 436|feat: support CSV export for tables
+437|feat: add pagination to list views
