@@ -437,3 +437,4 @@
 437|feat: add pagination to list views
 438|feat: implement search filter on records
 439|feat: add dark theme toggle
+440|feat: expose health check endpoint
