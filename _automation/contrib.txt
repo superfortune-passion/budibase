@@ -436,3 +436,4 @@
 436|feat: support CSV export for tables
 437|feat: add pagination to list views
 438|feat: implement search filter on records
+439|feat: add dark theme toggle
