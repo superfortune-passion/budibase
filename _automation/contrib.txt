@@ -438,3 +438,4 @@
 438|feat: implement search filter on records
 439|feat: add dark theme toggle
 440|feat: expose health check endpoint
+441|feat: add retry logic for failed jobs
