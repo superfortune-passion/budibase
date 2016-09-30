@@ -440,3 +440,4 @@
 440|feat: expose health check endpoint
 441|feat: add retry logic for failed jobs
 442|feat: support custom field validation
+443|feat: add notification preferences panel
