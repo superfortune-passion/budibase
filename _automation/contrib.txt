@@ -442,3 +442,4 @@
 442|feat: support custom field validation
 443|feat: add notification preferences panel
 444|feat: implement audit log viewer
+445|feat: add bulk row selection
