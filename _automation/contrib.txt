@@ -443,3 +443,4 @@
 443|feat: add notification preferences panel
 444|feat: implement audit log viewer
 445|feat: add bulk row selection
+446|feat: support nested form sections
