@@ -445,3 +445,4 @@
 445|feat: add bulk row selection
 446|feat: support nested form sections
 447|feat: add keyboard shortcuts overlay
+448|feat: implement drag-and-drop ordering
