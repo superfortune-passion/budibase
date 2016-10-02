@@ -444,3 +444,4 @@
 444|feat: implement audit log viewer
 445|feat: add bulk row selection
 446|feat: support nested form sections
+447|feat: add keyboard shortcuts overlay
