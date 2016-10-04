@@ -447,3 +447,4 @@
 447|feat: add keyboard shortcuts overlay
 448|feat: implement drag-and-drop ordering
 449|feat: add date range picker widget
+450|feat: support multi-language labels
