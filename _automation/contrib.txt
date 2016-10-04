@@ -448,3 +448,4 @@
 448|feat: implement drag-and-drop ordering
 449|feat: add date range picker widget
 450|feat: support multi-language labels
+451|feat: add workspace switcher
