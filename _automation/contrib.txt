@@ -449,3 +449,4 @@
 449|feat: add date range picker widget
 450|feat: support multi-language labels
 451|feat: add workspace switcher
+452|feat: implement soft delete for records
