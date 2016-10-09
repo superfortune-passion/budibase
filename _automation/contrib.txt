@@ -456,3 +456,4 @@
 456|feat: implement webhook retry queue
 457|feat: add user invite flow
 458|feat: support saved filter presets
+459|feat: add chart legend toggles
