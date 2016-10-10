@@ -457,3 +457,4 @@
 457|feat: add user invite flow
 458|feat: support saved filter presets
 459|feat: add chart legend toggles
+460|feat: implement copy-to-clipboard helpers
