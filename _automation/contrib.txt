@@ -459,3 +459,4 @@
 459|feat: add chart legend toggles
 460|feat: implement copy-to-clipboard helpers
 461|feat: add loading skeleton states
+462|feat: support relative date filters
