@@ -466,3 +466,4 @@
 466|feat: support grouped table rows
 467|feat: add export scheduling options
 468|feat: implement rate limit headers
+469|feat: add tooltip hints on fields
