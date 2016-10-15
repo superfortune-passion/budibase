@@ -468,3 +468,4 @@
 468|feat: implement rate limit headers
 469|feat: add tooltip hints on fields
 470|feat: support custom CSS variables
+471|feat: add activity feed widget
