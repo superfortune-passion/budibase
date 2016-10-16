@@ -470,3 +470,4 @@
 470|feat: support custom CSS variables
 471|feat: add activity feed widget
 472|feat: implement password strength meter
+473|feat: add two-factor setup wizard
