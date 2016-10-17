@@ -472,3 +472,4 @@
 472|feat: implement password strength meter
 473|feat: add two-factor setup wizard
 474|feat: support API key rotation
+475|feat: add empty state illustrations
