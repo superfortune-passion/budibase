@@ -474,3 +474,4 @@
 474|feat: support API key rotation
 475|feat: add empty state illustrations
 476|feat: implement lazy-loaded routes
+477|feat: add sortable column headers
