@@ -477,3 +477,4 @@
 477|feat: add sortable column headers
 478|feat: support duplicate record action
 479|feat: add print-friendly layouts
+480|feat: implement form autosave drafts
