@@ -478,3 +478,4 @@
 478|feat: support duplicate record action
 479|feat: add print-friendly layouts
 480|feat: implement form autosave drafts
+481|feat: add status badge components
