@@ -481,3 +481,4 @@
 481|feat: add status badge components
 482|feat: support timezone-aware timestamps
 483|feat: add quick actions menu
+484|feat: implement batch approve workflow
