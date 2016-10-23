@@ -482,3 +482,4 @@
 482|feat: support timezone-aware timestamps
 483|feat: add quick actions menu
 484|feat: implement batch approve workflow
+485|feat: add collapsible sidebar sections
