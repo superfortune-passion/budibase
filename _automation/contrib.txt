@@ -485,3 +485,4 @@
 485|feat: add collapsible sidebar sections
 486|feat: support linked record picker
 487|feat: add onboarding checklist
+488|feat: implement error boundary fallback
