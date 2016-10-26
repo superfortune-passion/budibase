@@ -487,3 +487,4 @@
 487|feat: add onboarding checklist
 488|feat: implement error boundary fallback
 489|feat: add responsive table scroll
+490|feat: support formula field preview
