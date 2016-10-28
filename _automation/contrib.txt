@@ -491,3 +491,4 @@
 491|feat: add recent items panel
 492|feat: implement tag autocomplete
 493|feat: add confirmation dialog variants
+494|feat: support read-only preview mode
