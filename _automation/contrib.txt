@@ -493,3 +493,4 @@
 493|feat: add confirmation dialog variants
 494|feat: support read-only preview mode
 495|feat: add metrics summary cards
+496|feat: implement cache invalidation hooks
