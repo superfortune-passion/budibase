@@ -494,3 +494,4 @@
 494|feat: support read-only preview mode
 495|feat: add metrics summary cards
 496|feat: implement cache invalidation hooks
+497|feat: add favicon and app metadata
