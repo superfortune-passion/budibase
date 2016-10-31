@@ -495,3 +495,4 @@
 495|feat: add metrics summary cards
 496|feat: implement cache invalidation hooks
 497|feat: add favicon and app metadata
+498|feat: support CSV import mapping
