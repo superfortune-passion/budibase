@@ -496,3 +496,4 @@
 496|feat: implement cache invalidation hooks
 497|feat: add favicon and app metadata
 498|feat: support CSV import mapping
+499|feat: add row expand detail view
