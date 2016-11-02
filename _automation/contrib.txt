@@ -498,3 +498,4 @@
 498|feat: support CSV import mapping
 499|feat: add row expand detail view
 500|feat: implement sticky table headers
+501|feat: add color picker for themes
