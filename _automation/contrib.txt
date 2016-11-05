@@ -502,3 +502,4 @@
 502|feat: support scheduled report emails
 503|feat: add version history sidebar
 504|feat: implement optimistic UI updates
+505|feat: add focus trap for modals
