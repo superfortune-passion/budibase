@@ -504,3 +504,4 @@
 504|feat: implement optimistic UI updates
 505|feat: add focus trap for modals
 506|feat: support multi-select filters
+507|feat: add compact density toggle
