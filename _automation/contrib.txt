@@ -506,3 +506,4 @@
 506|feat: support multi-select filters
 507|feat: add compact density toggle
 508|feat: implement server-side sorting
+509|feat: add connection status indicator
