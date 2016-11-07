@@ -507,3 +507,4 @@
 507|feat: add compact density toggle
 508|feat: implement server-side sorting
 509|feat: add connection status indicator
+510|feat: support custom error messages
