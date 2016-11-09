@@ -510,3 +510,4 @@
 510|feat: support custom error messages
 511|feat: add profile avatar upload
 512|feat: implement debounced search input
+513|feat: add table column visibility menu
