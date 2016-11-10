@@ -511,3 +511,4 @@
 511|feat: add profile avatar upload
 512|feat: implement debounced search input
 513|feat: add table column visibility menu
+514|feat: support export column selection
