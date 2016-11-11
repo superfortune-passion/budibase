@@ -514,3 +514,4 @@
 514|feat: support export column selection
 515|feat: add welcome tour steps
 516|feat: implement graceful offline banner
+517|feat: add copy link to record action
