@@ -513,3 +513,4 @@
 513|feat: add table column visibility menu
 514|feat: support export column selection
 515|feat: add welcome tour steps
+516|feat: implement graceful offline banner
