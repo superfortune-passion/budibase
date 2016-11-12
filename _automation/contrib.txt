@@ -516,3 +516,4 @@
 516|feat: implement graceful offline banner
 517|feat: add copy link to record action
 518|feat: support nested automation steps
+519|feat: add progress stepper component
