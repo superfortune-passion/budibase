@@ -521,3 +521,4 @@
 521|feat: add refresh data button
 522|feat: support default sort preferences
 523|feat: add inline validation messages
+524|feat: implement virtualized long lists
