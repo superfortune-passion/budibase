@@ -522,3 +522,4 @@
 522|feat: support default sort preferences
 523|feat: add inline validation messages
 524|feat: implement virtualized long lists
+525|feat: add session timeout warning
