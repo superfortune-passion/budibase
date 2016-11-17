@@ -524,3 +524,4 @@
 524|feat: implement virtualized long lists
 525|feat: add session timeout warning
 526|feat: support custom logo upload
+527|feat: add filter chip removal
