@@ -525,3 +525,4 @@
 525|feat: add session timeout warning
 526|feat: support custom logo upload
 527|feat: add filter chip removal
+528|feat: implement deep link routing
