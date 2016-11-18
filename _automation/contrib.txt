@@ -526,3 +526,4 @@
 526|feat: support custom logo upload
 527|feat: add filter chip removal
 528|feat: implement deep link routing
+529|feat: add summary footer totals
