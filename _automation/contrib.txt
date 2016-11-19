@@ -528,3 +528,4 @@
 528|feat: implement deep link routing
 529|feat: add summary footer totals
 530|feat: support row-level permissions
+531|feat: add animated transition presets
