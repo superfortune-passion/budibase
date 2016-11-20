@@ -530,3 +530,4 @@
 530|feat: support row-level permissions
 531|feat: add animated transition presets
 532|feat: implement idempotent save handler
+533|feat: add context menu on right click
