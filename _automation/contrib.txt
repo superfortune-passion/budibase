@@ -531,3 +531,4 @@
 531|feat: add animated transition presets
 532|feat: implement idempotent save handler
 533|feat: add context menu on right click
+534|feat: support bulk tag assignment
