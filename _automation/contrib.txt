@@ -533,3 +533,4 @@
 533|feat: add context menu on right click
 534|feat: support bulk tag assignment
 535|feat: add compact mobile navigation
+536|feat: implement feature flag checks
