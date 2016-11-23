@@ -535,3 +535,4 @@
 535|feat: add compact mobile navigation
 536|feat: implement feature flag checks
 537|feat: add spellcheck on text areas
+538|feat: support pinned dashboard widgets
