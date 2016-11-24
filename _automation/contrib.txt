@@ -537,3 +537,4 @@
 537|feat: add spellcheck on text areas
 538|feat: support pinned dashboard widgets
 539|feat: add export filename templates
+540|feat: implement graceful degradation paths
