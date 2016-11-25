@@ -538,3 +538,4 @@
 538|feat: support pinned dashboard widgets
 539|feat: add export filename templates
 540|feat: implement graceful degradation paths
+541|feat: add session persistence layer
