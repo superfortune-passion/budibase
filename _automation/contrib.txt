@@ -539,3 +539,4 @@
 539|feat: add export filename templates
 540|feat: implement graceful degradation paths
 541|feat: add session persistence layer
+542|feat: introduce role-based access checks
