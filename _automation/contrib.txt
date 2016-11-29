@@ -546,3 +546,4 @@
 546|feat: implement search filter on records
 547|feat: add dark theme toggle
 548|feat: expose health check endpoint
+549|feat: add retry logic for failed jobs
