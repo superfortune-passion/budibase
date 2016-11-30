@@ -548,3 +548,4 @@
 548|feat: expose health check endpoint
 549|feat: add retry logic for failed jobs
 550|feat: support custom field validation
+551|feat: add notification preferences panel
