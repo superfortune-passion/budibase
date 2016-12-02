@@ -550,3 +550,4 @@
 550|feat: support custom field validation
 551|feat: add notification preferences panel
 552|feat: implement audit log viewer
+553|feat: add bulk row selection
