@@ -552,3 +552,4 @@
 552|feat: implement audit log viewer
 553|feat: add bulk row selection
 554|feat: support nested form sections
+555|feat: add keyboard shortcuts overlay
