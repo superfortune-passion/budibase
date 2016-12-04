@@ -554,3 +554,4 @@
 554|feat: support nested form sections
 555|feat: add keyboard shortcuts overlay
 556|feat: implement drag-and-drop ordering
+557|feat: add date range picker widget
