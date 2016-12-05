@@ -555,3 +555,4 @@
 555|feat: add keyboard shortcuts overlay
 556|feat: implement drag-and-drop ordering
 557|feat: add date range picker widget
+558|feat: support multi-language labels
