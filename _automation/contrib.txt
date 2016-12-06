@@ -558,3 +558,4 @@
 558|feat: support multi-language labels
 559|feat: add workspace switcher
 560|feat: implement soft delete for records
+561|feat: add inline edit for table cells
