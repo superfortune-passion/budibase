@@ -557,3 +557,4 @@
 557|feat: add date range picker widget
 558|feat: support multi-language labels
 559|feat: add workspace switcher
+560|feat: implement soft delete for records
