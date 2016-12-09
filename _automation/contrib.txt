@@ -561,3 +561,4 @@
 561|feat: add inline edit for table cells
 562|feat: support conditional visibility rules
 563|feat: add file upload progress bar
+564|feat: implement webhook retry queue
