@@ -566,3 +566,4 @@
 566|feat: support saved filter presets
 567|feat: add chart legend toggles
 568|feat: implement copy-to-clipboard helpers
+569|feat: add loading skeleton states
