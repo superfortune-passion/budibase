@@ -568,3 +568,4 @@
 568|feat: implement copy-to-clipboard helpers
 569|feat: add loading skeleton states
 570|feat: support relative date filters
+571|feat: add column resize handles
