@@ -571,3 +571,4 @@
 571|feat: add column resize handles
 572|feat: implement undo for form edits
 573|feat: add breadcrumb navigation
+574|feat: support grouped table rows
