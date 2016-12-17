@@ -573,3 +573,4 @@
 573|feat: add breadcrumb navigation
 574|feat: support grouped table rows
 575|feat: add export scheduling options
+576|feat: implement rate limit headers
