@@ -576,3 +576,4 @@
 576|feat: implement rate limit headers
 577|feat: add tooltip hints on fields
 578|feat: support custom CSS variables
+579|feat: add activity feed widget
