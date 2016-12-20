@@ -580,3 +580,4 @@
 580|feat: implement password strength meter
 581|feat: add two-factor setup wizard
 582|feat: support API key rotation
+583|feat: add empty state illustrations
