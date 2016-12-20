@@ -579,3 +579,4 @@
 579|feat: add activity feed widget
 580|feat: implement password strength meter
 581|feat: add two-factor setup wizard
+582|feat: support API key rotation
