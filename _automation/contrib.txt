@@ -585,3 +585,4 @@
 585|feat: add sortable column headers
 586|feat: support duplicate record action
 587|feat: add print-friendly layouts
+588|feat: implement form autosave drafts
