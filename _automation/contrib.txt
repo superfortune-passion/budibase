@@ -587,3 +587,4 @@
 587|feat: add print-friendly layouts
 588|feat: implement form autosave drafts
 589|feat: add status badge components
+590|feat: support timezone-aware timestamps
