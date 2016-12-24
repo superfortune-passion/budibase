@@ -588,3 +588,4 @@
 588|feat: implement form autosave drafts
 589|feat: add status badge components
 590|feat: support timezone-aware timestamps
+591|feat: add quick actions menu
