@@ -589,3 +589,4 @@
 589|feat: add status badge components
 590|feat: support timezone-aware timestamps
 591|feat: add quick actions menu
+592|feat: implement batch approve workflow
