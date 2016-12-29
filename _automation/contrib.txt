@@ -594,3 +594,4 @@
 594|feat: support linked record picker
 595|feat: add onboarding checklist
 596|feat: implement error boundary fallback
+597|feat: add responsive table scroll
