@@ -593,3 +593,4 @@
 593|feat: add collapsible sidebar sections
 594|feat: support linked record picker
 595|feat: add onboarding checklist
+596|feat: implement error boundary fallback
