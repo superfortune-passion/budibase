@@ -595,3 +595,4 @@
 595|feat: add onboarding checklist
 596|feat: implement error boundary fallback
 597|feat: add responsive table scroll
+598|feat: support formula field preview
