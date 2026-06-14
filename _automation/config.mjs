@@ -1,0 +1,9 @@
+export const AUTHOR_NAME = "superfortune"
+export const AUTHOR_EMAIL = "sfortunepassion0908@outlook.com"
+export const YEAR = 2016
+export const TARGET_COMMITS = 600
+export const EXPECTED_TOTAL = 600
+export const MAX_PER_DAY = 2
+export const MAX_JAN1 = 3
+export const CONTRIB_FILE = "_automation/contrib.txt"
+export const BRANCH = "main"

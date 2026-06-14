@@ -1,0 +1,735 @@
+interface MockWebhookChatPayload {
+  chat: {
+    messages: unknown[]
+    title?: string
+  }
+  onAssistantStream?: (stream: AsyncIterable<unknown>) => Promise<void>
+}
+
+interface ChatMockModule {
+  getMockChatOptions: () => Record<string, unknown>[]
+  resetMockChatState: () => void
+  setMockPostEphemeralResult: (
+    provider: "slack" | "teams",
+    result: { usedFallback: boolean }
+  ) => void
+}
+
+jest.mock("@chat-adapter/teams", () => ({
+  createTeamsAdapter: jest.fn(() => ({})),
+}))
+
+jest.mock("@chat-adapter/state-memory", () => ({
+  createMemoryState: jest.fn(() => ({})),
+}))
+
+jest.mock("../../../controllers/ai/chatConversations", () => {
+  const actual = jest.requireActual("../../../controllers/ai/chatConversations")
+  return {
+    ...actual,
+    webhookChat: jest.fn(
+      async ({ chat, onAssistantStream }: MockWebhookChatPayload) => {
+        const assistantText = "Mock assistant response"
+        if (onAssistantStream) {
+          async function* fakeStream() {
+            yield assistantText
+          }
+          await onAssistantStream(fakeStream())
+        }
+        return {
+          messages: [
+            ...chat.messages,
+            {
+              id: `assistant-${chat.messages.length + 1}`,
+              role: "assistant",
+              parts: [{ type: "text", text: assistantText }],
+            },
+          ],
+          assistantText,
+          title: chat.title || "Mock conversation",
+        }
+      }
+    ),
+  }
+})
+
+import sdk from "../../../../sdk"
+import { context, docIds, roles } from "@budibase/backend-core"
+import { ChatCommands } from "@budibase/shared-core"
+import {
+  AgentChannelProvider,
+  DocumentType,
+  type Agent,
+  type ChatConversation,
+} from "@budibase/types"
+import TestConfiguration from "../../../../tests/utilities/TestConfiguration"
+import { setupDefaultCompletionsAIConfig } from "../../../../tests/utilities/aiConfig"
+import { webhookChat } from "../../../controllers/ai/chatConversations"
+
+const { getMockChatOptions, resetMockChatState, setMockPostEphemeralResult } =
+  jest.requireActual("chat") as ChatMockModule
+const mockedWebhookChat = webhookChat as jest.MockedFunction<typeof webhookChat>
+
+const extractLinkUrl = (messages: string[]) => {
+  const urls = messages
+    .flatMap(message => message.match(/https?:\/\/[^\s"\\]+/g) || [])
+    .filter(url => url.includes("/api/chat-links/"))
+  return urls[0]
+}
+
+describe("agent teams integration provisioning", () => {
+  const config = new TestConfiguration()
+  let cleanupAIConfig: undefined | (() => Promise<void>)
+
+  const getPersistedChatApp = async (
+    workspaceId = config.getDevWorkspaceId()
+  ) =>
+    await config.doInContext(workspaceId, async () => {
+      return await sdk.ai.chatApps.getSingle()
+    })
+
+  beforeEach(async () => {
+    await config.newTenant()
+    cleanupAIConfig = await setupDefaultCompletionsAIConfig(
+      config,
+      "test-config"
+    )
+    mockedWebhookChat.mockClear()
+    resetMockChatState()
+  })
+
+  afterEach(async () => {
+    await cleanupAIConfig?.()
+    cleanupAIConfig = undefined
+  })
+
+  afterAll(() => {
+    config.end()
+  })
+
+  it("provisions teams channel for an agent", async () => {
+    const agent = await config.api.agent.create({
+      name: "Teams Agent",
+      MSTeamsIntegration: {
+        appId: "teams-app-id",
+        appPassword: "teams-app-password",
+        tenantId: "azure-tenant-id",
+      },
+    })
+
+    const result = await config.api.agent.provisionMSTeamsChannel(agent._id!)
+
+    expect(result.success).toBe(true)
+    expect(result.chatAppId).toBeTruthy()
+    expect(result.messagingEndpointUrl).toContain("/api/webhooks/ms-teams/")
+    expect(result.messagingEndpointUrl).toContain(`/${result.chatAppId}/`)
+    expect(result.messagingEndpointUrl).toContain(`/${agent._id}`)
+
+    const { agents } = await config.api.agent.fetch()
+    const updated = agents.find(candidate => candidate._id === agent._id)
+    expect(updated?.MSTeamsIntegration?.chatAppId).toEqual(result.chatAppId)
+    expect(updated?.MSTeamsIntegration?.messagingEndpointUrl).toEqual(
+      result.messagingEndpointUrl
+    )
+
+    const chatApp = await getPersistedChatApp()
+    expect(chatApp?.agents).toContainEqual({
+      agentId: agent._id,
+      isEnabled: false,
+      isDefault: false,
+    })
+  })
+
+  it("preserves internal agent chat state when provisioning teams", async () => {
+    const agent = await config.api.agent.create({
+      name: "Teams Agent With Internal Chat",
+      MSTeamsIntegration: {
+        appId: "teams-app-id",
+        appPassword: "teams-app-password",
+        tenantId: "azure-tenant-id",
+      },
+    })
+
+    await config.doInContext(config.getDevWorkspaceId(), async () => {
+      const db = context.getWorkspaceDB()
+      await db.put({
+        _id: docIds.generateChatAppID(),
+        agents: [{ agentId: agent._id!, isEnabled: true, isDefault: true }],
+        live: true,
+        createdAt: new Date().toISOString(),
+      })
+    })
+
+    await config.api.agent.provisionMSTeamsChannel(agent._id!)
+
+    const chatApp = await getPersistedChatApp()
+    expect(chatApp?.agents).toContainEqual({
+      agentId: agent._id,
+      isEnabled: true,
+      isDefault: true,
+    })
+  })
+
+  it("obfuscates teams secrets in responses and preserves them on update", async () => {
+    const created = await config.api.agent.create({
+      name: "Teams Obfuscation Agent",
+      aiconfig: "test-config",
+      MSTeamsIntegration: {
+        appId: "teams-app-id",
+        appPassword: "teams-app-password",
+        tenantId: "azure-tenant-id",
+      },
+    })
+
+    expect(created.MSTeamsIntegration?.appPassword).toEqual("********")
+
+    const { agents } = await config.api.agent.fetch()
+    const fetched = agents.find(a => a._id === created._id)
+    expect(fetched?.MSTeamsIntegration?.appPassword).toEqual("********")
+
+    const updated = await config.api.agent.update({
+      ...(fetched as NonNullable<typeof fetched>),
+      live: true,
+    })
+    expect(updated.MSTeamsIntegration?.appPassword).toEqual("********")
+
+    await config.doInContext(config.getDevWorkspaceId(), async () => {
+      const db = context.getWorkspaceDB()
+      const stored = await db.get<Agent>(created._id!)
+      expect(stored.MSTeamsIntegration?.appPassword).toEqual(
+        "teams-app-password"
+      )
+    })
+  })
+
+  it("returns a validation error when teams settings are missing", async () => {
+    const agent = await config.api.agent.create({
+      name: "No Teams Settings",
+    })
+
+    await config.api.agent.provisionMSTeamsChannel(agent._id!, undefined, {
+      status: 400,
+    })
+  })
+
+  describe("teams webhook auth validation", () => {
+    it("rejects requests without an authorization header", async () => {
+      const agent = await config.api.agent.create({
+        name: "Teams Webhook Agent",
+        MSTeamsIntegration: {
+          appId: "teams-app-id",
+          appPassword: "teams-app-password",
+          tenantId: "azure-tenant-id",
+        },
+      })
+      await config.publish()
+
+      const response = await config
+        .getRequest()!
+        .post(
+          `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/chatapp-test/${agent._id}`
+        )
+        .send({})
+        .expect(401)
+
+      expect(response.body["jwt-auth-error"]).toEqual(
+        "authorization header not found"
+      )
+    })
+  })
+
+  describe("teams webhook incoming messages", () => {
+    const postTeamsMessage = async ({
+      path,
+      body,
+    }: {
+      path: string
+      body: Record<string, unknown>
+    }) =>
+      await config
+        .getRequest()!
+        .post(path)
+        .set("Authorization", "Bearer valid-token")
+        .send(body)
+        .expect(200)
+
+    const fetchConversations = async () =>
+      await config.doInContext(config.getProdWorkspaceId(), async () => {
+        const db = context.getWorkspaceDB()
+        const response = await db.allDocs<ChatConversation>(
+          docIds.getDocParams(DocumentType.CHAT_CONVERSATION, undefined, {
+            include_docs: true,
+          })
+        )
+        return response.rows
+          .map(row => row.doc)
+          .filter((chat): chat is ChatConversation => !!chat)
+      })
+
+    const setupProvisionedTeamsAgent = async ({
+      requireUserLink,
+      roleId,
+    }: {
+      requireUserLink?: boolean
+      roleId?: string
+    } = {}) => {
+      const agent = await config.api.agent.create({
+        name: "Teams Incoming Messages Agent",
+        MSTeamsIntegration: {
+          appId: "teams-app-id",
+          appPassword: "teams-app-password",
+          tenantId: "azure-tenant-id",
+          ...(requireUserLink !== undefined && { requireUserLink }),
+        },
+      })
+      const channel = await config.api.agent.provisionMSTeamsChannel(agent._id!)
+      if (roleId) {
+        await config.doInContext(config.getDevWorkspaceId(), async () => {
+          const chatApp = await sdk.ai.chatApps.getSingle()
+          if (!chatApp) {
+            throw new Error("Chat app not found")
+          }
+          await sdk.ai.chatApps.update({
+            ...chatApp,
+            agents: chatApp.agents.map(chatAgent =>
+              chatAgent.agentId === agent._id
+                ? { ...chatAgent, roleId }
+                : chatAgent
+            ),
+          })
+        })
+      }
+      await config.publish()
+      const linkExternalUser = async (
+        externalUserId: string,
+        providerTenantId = "tenant-1"
+      ) => {
+        await config.doInTenant(async () => {
+          await sdk.ai.chatIdentityLinks.upsertChatIdentityLink({
+            provider: AgentChannelProvider.MSTEAMS,
+            externalUserId,
+            providerTenantId,
+            globalUserId: config.getUser()._id!,
+            linkedBy: config.getUser()._id!,
+          })
+        })
+      }
+      return { agent, chatAppId: channel.chatAppId, linkExternalUser }
+    }
+
+    it(`returns a private link prompt for ${ChatCommands.LINK} and /${ChatCommands.LINK} commands`, async () => {
+      const { agent, chatAppId } = await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-link-1",
+          type: "message",
+          text: ChatCommands.LINK,
+          from: { id: "user-1", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      expect(extractLinkUrl(response.body.messages)).toBeTruthy()
+      expect(mockedWebhookChat).not.toHaveBeenCalled()
+    })
+
+    it("blocks unlinked users and guides them to link first", async () => {
+      const { agent, chatAppId } = await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-unlinked",
+          type: "message",
+          text: "hello teams",
+          from: { id: "user-unlinked", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      expect(mockedWebhookChat).not.toHaveBeenCalled()
+      expect(response.body.messages.join(" ")).toContain(ChatCommands.LINK)
+      expect(extractLinkUrl(response.body.messages)).toBeTruthy()
+    })
+
+    it("allows optional-link unlinked users and reuses their synthetic conversation", async () => {
+      const { agent, chatAppId } = await setupProvisionedTeamsAgent({
+        requireUserLink: false,
+      })
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+
+      await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-optional-1",
+          type: "message",
+          text: "first",
+          from: { id: "user-unlinked", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-optional-2",
+          type: "message",
+          text: "second",
+          from: { id: "user-unlinked", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      expect(response.body.messages).toContain("Mock assistant response")
+      expect(mockedWebhookChat).toHaveBeenCalledTimes(2)
+
+      const conversations = await fetchConversations()
+      expect(conversations).toHaveLength(1)
+      expect(conversations[0]?.userId).toEqual("msteams:tenant-1:user-unlinked")
+      expect(conversations[0]?.messages).toHaveLength(4)
+
+      await config.doInTenant(async () => {
+        const link = await sdk.ai.chatIdentityLinks.getChatIdentityLink({
+          provider: AgentChannelProvider.MSTEAMS,
+          externalUserId: "user-unlinked",
+          providerTenantId: "tenant-1",
+        })
+        expect(link).toBeUndefined()
+      })
+    })
+
+    it("blocks optional-link unlinked users when the agent requires a higher role", async () => {
+      const { agent, chatAppId } = await setupProvisionedTeamsAgent({
+        requireUserLink: false,
+        roleId: roles.BUILTIN_ROLE_IDS.BASIC,
+      })
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-optional-blocked",
+          type: "message",
+          text: "hello teams",
+          from: { id: "user-unlinked", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      expect(mockedWebhookChat).not.toHaveBeenCalled()
+      expect(response.body.messages).toContain(
+        "This agent is not available to unlinked users."
+      )
+    })
+
+    it("uses the linked Budibase user when linking is optional", async () => {
+      const { agent, chatAppId, linkExternalUser } =
+        await setupProvisionedTeamsAgent({
+          requireUserLink: false,
+        })
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+      await linkExternalUser("user-1")
+
+      await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-linked-optional",
+          type: "message",
+          text: "hello linked teams",
+          from: { id: "user-1", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      const conversations = await fetchConversations()
+      expect(conversations).toHaveLength(1)
+      expect(conversations[0]?.userId).toEqual(config.getUser()._id)
+    })
+
+    it("acknowledges when the link prompt falls back to a DM", async () => {
+      setMockPostEphemeralResult("teams", { usedFallback: true })
+
+      const { agent, chatAppId } = await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-link-fallback",
+          type: "message",
+          text: "hello teams",
+          from: { id: "user-unlinked", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "channel" },
+          channelData: {
+            channel: { id: "channel-1" },
+            team: { id: "team-1" },
+            tenant: { id: "tenant-1" },
+          },
+        },
+      })
+
+      expect(response.body.messages).toContain(
+        "I sent you a DM with your Budibase link."
+      )
+      expect(extractLinkUrl(response.body.messages)).toBeUndefined()
+      expect(mockedWebhookChat).not.toHaveBeenCalled()
+    })
+
+    it("creates a conversation from an incoming plain Teams message", async () => {
+      const { agent, chatAppId, linkExternalUser } =
+        await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+      await linkExternalUser("user-1")
+
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-1",
+          type: "message",
+          text: "hello teams",
+          from: { id: "user-1", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      expect(response.body.messages).toEqual(["Mock assistant response"])
+      const chatOptions = getMockChatOptions()
+      expect(chatOptions[chatOptions.length - 1]).toEqual(
+        expect.objectContaining({
+          fallbackStreamingPlaceholderText: "Thinking...",
+          streamingUpdateIntervalMs: 750,
+        })
+      )
+      expect(mockedWebhookChat).toHaveBeenCalledTimes(1)
+      const firstPart =
+        mockedWebhookChat.mock.calls[0]?.[0].chat.messages[0]?.parts[0]
+      expect(firstPart?.type === "text" ? firstPart.text : undefined).toEqual(
+        "hello teams"
+      )
+
+      const conversations = await fetchConversations()
+      expect(conversations).toHaveLength(1)
+      expect(conversations[0]?.channel?.provider).toEqual(
+        AgentChannelProvider.MSTEAMS
+      )
+      expect(conversations[0]?.userId).toEqual(config.getUser()._id)
+      expect(conversations[0]?.messages).toHaveLength(2)
+    })
+
+    it("replaces the channel working indicator with the assistant reply in team channels", async () => {
+      const { agent, chatAppId, linkExternalUser } =
+        await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+      await linkExternalUser("user-channel-1")
+
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-channel-1",
+          type: "message",
+          text: "hello in channel",
+          from: { id: "user-channel-1", name: "Teams User" },
+          conversation: {
+            id: "conversation-channel-1",
+            conversationType: "channel",
+          },
+          channelData: {
+            channel: { id: "channel-working-indicator" },
+            team: { id: "team-1" },
+            tenant: { id: "tenant-1" },
+          },
+        },
+      })
+
+      expect(response.body.messages).toEqual(["Mock assistant response"])
+      expect(mockedWebhookChat).toHaveBeenCalledTimes(1)
+    })
+
+    it("keeps the user linked for personal chat payloads that only include from.id", async () => {
+      const { agent, chatAppId, linkExternalUser } =
+        await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+
+      const teamsUserId = "29:1ljv6N86roXr5pjPrCJVIz6xHh5QxjI-personal-only"
+      await linkExternalUser(teamsUserId)
+
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-from-id-only-1",
+          type: "message",
+          text: "still linked by id?",
+          from: {
+            id: teamsUserId,
+            name: "Teams User",
+          },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      expect(response.body.messages).toContain("Mock assistant response")
+      expect(mockedWebhookChat).toHaveBeenCalledTimes(1)
+    })
+
+    it("keeps the user linked when a later Teams payload includes aadObjectId for the same from.id", async () => {
+      const { agent, chatAppId, linkExternalUser } =
+        await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+
+      const teamsUserId = "29:1ljv6N86roXr5pjPrCJVIz6xHh5QxjI-test"
+      await linkExternalUser(teamsUserId)
+
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-aad-switch-1",
+          type: "message",
+          text: "still linked?",
+          from: {
+            id: teamsUserId,
+            aadObjectId: "eddfa9d4-346e-4cce-a18f-fa6261ad776b",
+            name: "Teams User",
+          },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      expect(response.body.messages).toContain("Mock assistant response")
+      expect(mockedWebhookChat).toHaveBeenCalledTimes(1)
+    })
+
+    it("logs the Teams external user id that was used for lookup", async () => {
+      const { agent, chatAppId, linkExternalUser } =
+        await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+
+      const aadObjectId = "eddfa9d4-346e-4cce-a18f-fa6261ad776b"
+      await linkExternalUser(aadObjectId)
+
+      const warnSpy = jest.spyOn(console, "warn").mockImplementation(() => {})
+
+      try {
+        const response = await postTeamsMessage({
+          path,
+          body: {
+            id: "activity-ask-id-mismatch-1",
+            type: "message",
+            text: "should explain why this is unlinked",
+            from: {
+              id: "29:1ljv6N86roXr5pjPrCJVIz6xHh5QxjI-id-mismatch",
+              aadObjectId,
+              name: "Teams User",
+            },
+            conversation: {
+              id: "conversation-1",
+              conversationType: "personal",
+            },
+            channelData: { tenant: { id: "tenant-1" } },
+          },
+        })
+
+        expect(mockedWebhookChat).not.toHaveBeenCalled()
+        expect(response.body.messages.join(" ")).toContain(ChatCommands.LINK)
+
+        const linkLookupMissCall = warnSpy.mock.calls.find(
+          ([message]) => message === "bb-warn: chat_link_lookup_miss"
+        )
+        expect(linkLookupMissCall).toBeTruthy()
+
+        expect(linkLookupMissCall?.[1]).toEqual(
+          expect.objectContaining({
+            provider: AgentChannelProvider.MSTEAMS,
+            externalUserIdTried:
+              "29:1ljv6N86roXr5pjPrCJVIz6xHh5QxjI-id-mismatch",
+            linkIdTried: expect.any(String),
+          })
+        )
+      } finally {
+        warnSpy.mockRestore()
+      }
+    })
+
+    it("reuses the existing conversation for subsequent messages in the same scope", async () => {
+      const { agent, chatAppId, linkExternalUser } =
+        await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+      await linkExternalUser("user-1")
+
+      await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-1",
+          type: "message",
+          text: "first",
+          from: { id: "user-1", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-ask-2",
+          type: "message",
+          text: "second",
+          from: { id: "user-1", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      expect(mockedWebhookChat).toHaveBeenCalledTimes(2)
+      const conversations = await fetchConversations()
+      expect(conversations).toHaveLength(1)
+      expect(conversations[0]?.messages).toHaveLength(4)
+      const userTexts = conversations[0]!.messages
+        .filter(message => message.role === "user")
+        .map(
+          message =>
+            message.parts?.[0]?.type === "text" && message.parts[0].text
+        )
+      expect(userTexts).toEqual(["first", "second"])
+    })
+
+    it("starts a new empty conversation for /new without calling chat completion", async () => {
+      const { agent, chatAppId, linkExternalUser } =
+        await setupProvisionedTeamsAgent()
+      const path = `/api/webhooks/ms-teams/${config.getProdWorkspaceId()}/${chatAppId}/${agent._id}`
+      await linkExternalUser("user-1")
+
+      const response = await postTeamsMessage({
+        path,
+        body: {
+          id: "activity-new-1",
+          type: "message",
+          text: ChatCommands.NEW,
+          from: { id: "user-1", name: "Teams User" },
+          conversation: { id: "conversation-1", conversationType: "personal" },
+          channelData: { tenant: { id: "tenant-1" } },
+        },
+      })
+
+      expect(response.body.messages).toContain(
+        "Started a new conversation. Send a message to continue."
+      )
+      expect(mockedWebhookChat).not.toHaveBeenCalled()
+
+      const conversations = await fetchConversations()
+      expect(conversations).toHaveLength(1)
+      expect(conversations[0]?.messages).toHaveLength(0)
+    })
+  })
+})
